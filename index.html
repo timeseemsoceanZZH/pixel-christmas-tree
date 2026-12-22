@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#141b3d" />
+    <title>Merry Christmas</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <!-- Fullscreen Crisp Pixel Art Canvas -->
+    <canvas id="pixelCanvas" aria-label="像素风互动圣诞树"></canvas>
+
+    <!-- Intro Start Gate (matches Stardew starry sky opening) -->
+    <section id="introOverlay" class="intro-overlay">
+      <h1 id="introTitle" class="pixel-title pixel-title-lg">Merry Christmas</h1>
+      <p id="introSub" class="pixel-sub hidden"></p>
+      <button id="btnStart" class="wood-btn" type="button">▶ 开始</button>
+      <p class="sound-hint">♪ 建议打开声音</p>
+    </section>
+
+    <!-- Main Top Banner (fades in softly once camera pans down) -->
+    <header id="sceneBanner" class="scene-banner hidden">
+      <h1 id="bannerTitle" class="pixel-title pixel-title-sm">Merry Christmas</h1>
+      <p id="bannerSub" class="pixel-sub pixel-sub-sm hidden"></p>
+    </header>
+
+    <!-- Top-Right Retro Wooden Pixel Action Buttons -->
+    <div class="top-right-tools">
+      <button id="btnAudio" class="wood-icon-btn" type="button" title="开关音乐" aria-label="开关音乐">
+        ♪
+      </button>
+      <button id="btnOpenQr" class="wood-icon-btn" type="button" title="生成二维码 / A4 打印海报" aria-label="生成二维码或A4打印海报">
+        ⊞
+      </button>
+    </div>
+
+    <!-- QR Code & A4 Poster Modal -->
+    <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="qrModalTitle">🎄 生成扫码二维码 &amp; A4 打印海报</h3>
+          <button id="btnCloseQr" class="modal-close" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <div id="qrHttpsWarning" class="qr-warning hidden">
+          ⚠️ 当前是本地预览链接。<strong>打印到 A4 纸让别人手机扫码打开</strong>前，请先把 <code>dist/</code> 部署到 Cloudflare Pages / GitHub Pages / Vercel，再把公网 <code>https://...</code> 粘贴到下方。
+        </div>
+
+        <div class="qr-grid">
+          <div class="qr-form">
+            <label class="field">
+              <span>网页公网地址（部署后的永久链接）</span>
+              <input id="qrUrlInput" type="url" placeholder="https://your-site.pages.dev/" />
+            </label>
+            <label class="field">
+              <span>大标题</span>
+              <input id="qrTitleInput" type="text" maxlength="32" value="Merry Christmas" />
+            </label>
+            <label class="field">
+              <span>副标题 / 专属祝福语（可选）</span>
+              <input id="qrSubInput" type="text" maxlength="40" placeholder="留空则只显示 Merry Christmas" />
+            </label>
+            <div class="qr-actions">
+              <button id="btnOpenPoster" class="wood-btn wood-btn-sm" type="button">🖨 打开 A4 海报打印</button>
+              <button id="btnDownloadQr" class="pixel-sec-btn" type="button">⬇ 下载高清二维码</button>
+              <button id="btnCopyUrl" class="pixel-sec-btn" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+
+          <div class="qr-preview">
+            <div class="qr-frame">
+              <canvas id="qrCanvas" width="210" height="210"></canvas>
+            </div>
+            <p class="qr-tip">高容错等级 H · 微信/手机扫一扫直达</p>
+            <p id="qrResolvedUrl" class="qr-url-out"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

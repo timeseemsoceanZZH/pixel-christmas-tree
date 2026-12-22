@@ -1,0 +1,552 @@
+:root {
+  --pixel-font: 'Courier New', 'PingFang SC', 'Microsoft YaHei', monospace;
+  --wood-hi: #f6d591;
+  --wood-mid: #d79e55;
+  --wood-lo: #98622e;
+  --wood-ink: #2a180d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #101738;
+  font-family: var(--pixel-font);
+  color: #f3f6ff;
+  user-select: none;
+}
+
+#pixelCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== Pixel Typography ==================== */
+.pixel-title {
+  font-family: Georgia, 'Times New Roman', 'PingFang SC', serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #ff9d78 0%, #e65f5c 52%, #b53a48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #1b1730) drop-shadow(0 0 12px rgba(255, 166, 128, 0.35));
+  text-align: center;
+}
+
+.pixel-title-lg {
+  font-size: clamp(2.1rem, 6.2vw, 4.1rem);
+  line-height: 1.15;
+}
+
+.pixel-title-sm {
+  font-size: clamp(1.35rem, 3.2vw, 2.15rem);
+  line-height: 1.1;
+}
+
+.pixel-sub {
+  margin-top: 10px;
+  font-size: clamp(0.92rem, 1.9vw, 1.18rem);
+  letter-spacing: 0.14em;
+  color: #d6e2ff;
+  text-shadow: 0 2px 0 #141a38, 0 0 10px rgba(170, 200, 255, 0.35);
+  text-align: center;
+}
+
+.pixel-sub-sm {
+  margin-top: 4px;
+  font-size: clamp(0.76rem, 1.4vw, 0.94rem);
+  letter-spacing: 0.16em;
+}
+
+/* ==================== Intro Gate ==================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 80px;
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  transform: translateY(-24px);
+  pointer-events: none;
+}
+
+.wood-btn {
+  margin-top: 34px;
+  min-width: 152px;
+  padding: 11px 28px;
+  font-family: var(--pixel-font);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #361e0c;
+  background: linear-gradient(180deg, var(--wood-hi) 0%, var(--wood-mid) 45%, #c1843d 100%);
+  border: 3px solid var(--wood-ink);
+  box-shadow:
+    inset 0 2px 0 #ffebb8,
+    inset 0 -3px 0 var(--wood-lo),
+    0 4px 0 rgba(14, 18, 42, 0.72);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.wood-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.wood-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 var(--wood-lo),
+    0 1px 0 rgba(14, 18, 42, 0.72);
+}
+
+.wood-btn-sm {
+  margin-top: 0;
+  min-width: auto;
+  padding: 9px 14px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.sound-hint {
+  margin-top: 14px;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: rgba(204, 218, 252, 0.76);
+  text-shadow: 0 1px 0 #111634;
+}
+
+/* ==================== Main Scene Top Banner ==================== */
+.scene-banner {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  white-space: nowrap;
+}
+
+.scene-banner.visible {
+  opacity: 1;
+}
+
+/* ==================== Top-Right Retro Pixel Tools ==================== */
+.top-right-tools {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 25;
+  display: flex;
+  gap: 8px;
+}
+
+.wood-icon-btn {
+  width: 34px;
+  height: 34px;
+  font-family: var(--pixel-font);
+  font-size: 16px;
+  font-weight: 700;
+  color: #361e0c;
+  background: linear-gradient(180deg, var(--wood-hi), var(--wood-mid));
+  border: 2px solid var(--wood-ink);
+  box-shadow:
+    inset 0 2px 0 #ffebb8,
+    inset 0 -2px 0 var(--wood-lo),
+    0 3px 0 rgba(14, 18, 42, 0.65);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.wood-icon-btn:hover {
+  filter: brightness(1.08);
+}
+
+.wood-icon-btn.muted {
+  opacity: 0.62;
+  filter: grayscale(0.4);
+}
+
+/* ==================== Brief Interaction Hint ==================== */
+.play-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(10px);
+  z-index: 16;
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: rgba(18, 25, 56, 0.84);
+  border: 2px solid rgba(240, 200, 128, 0.65);
+  color: #f6e7c4;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  max-width: calc(100vw - 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.play-hint.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== Stardew Wooden Couple Portrait Dialog ==================== */
+.stardew-dialog {
+  position: relative;
+  width: min(680px, 94vw);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  background: linear-gradient(180deg, #fae8c3 0%, #efd39e 100%);
+  border: 4px solid #3c2110;
+  box-shadow:
+    inset 0 0 0 3px #d5984b,
+    inset 0 0 0 6px #8f5724,
+    0 24px 60px rgba(0, 0, 0, 0.65);
+  border-radius: 6px;
+  color: #3a1f0e;
+  animation: dialogPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dialogPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stardew-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #4a2914;
+  background: #e5b064;
+  color: #361c0b;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.stardew-portrait-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #141b3d;
+  border: 3px solid #4a2914;
+  box-shadow: inset 0 0 0 2px #d8a054;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.stardew-portrait-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+  image-rendering: pixelated;
+}
+
+.stardew-portrait-tag {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffe29a;
+  letter-spacing: 0.08em;
+}
+
+.stardew-text-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 8px 4px 2px;
+}
+
+.stardew-speaker {
+  font-family: Georgia, 'Songti SC', serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #b43746;
+  letter-spacing: 0.06em;
+}
+
+.stardew-msg {
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: #3b200f;
+  font-weight: 600;
+}
+
+.stardew-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 2px dashed rgba(138, 84, 38, 0.35);
+}
+
+.stardew-hearts {
+  color: #dc4559;
+  font-size: 15px;
+  letter-spacing: 0.25em;
+  animation: heartBeat 1.6s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* ==================== QR Modal ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(8, 12, 32, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: min(720px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px 22px;
+  background: #172047;
+  border: 3px solid #f0c97e;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border-radius: 8px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-head h3 {
+  font-size: 17px;
+  color: #ffe29a;
+}
+
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(240, 201, 126, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f7ff;
+  font-size: 18px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.qr-warning {
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  background: rgba(255, 204, 102, 0.14);
+  border: 1px solid rgba(255, 204, 102, 0.5);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #ffebc2;
+}
+
+.qr-warning code {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.qr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field span {
+  font-size: 12px;
+  color: #d2defc;
+}
+
+.field input {
+  padding: 9px 10px;
+  border-radius: 5px;
+  border: 2px solid rgba(178, 198, 248, 0.3);
+  background: #0f1633;
+  color: #f4f7ff;
+  font-family: var(--pixel-font);
+  font-size: 12.5px;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #f2cc82;
+}
+
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pixel-sec-btn {
+  padding: 9px 12px;
+  border-radius: 4px;
+  border: 2px solid rgba(210, 224, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2f6ff;
+  font-family: var(--pixel-font);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.pixel-sec-btn:hover {
+  border-color: #f2cc82;
+}
+
+.qr-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.qr-frame {
+  padding: 10px;
+  background: #ffffff;
+  border: 3px solid #f0c97e;
+  border-radius: 6px;
+}
+
+.qr-frame canvas {
+  display: block;
+  width: 210px;
+  height: 210px;
+}
+
+.qr-tip {
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: #ffe29a;
+}
+
+.qr-url-out {
+  margin-top: 5px;
+  font-size: 10.5px;
+  color: rgba(208, 222, 255, 0.65);
+  word-break: break-all;
+  max-width: 230px;
+}
+
+.toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 60;
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: #141c42;
+  border: 2px solid #f0c97e;
+  color: #ffe29a;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 680px) {
+  .stardew-dialog {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+    width: min(360px, 92vw);
+  }
+
+  .stardew-portrait-wrap {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .stardew-msg {
+    font-size: 13.5px;
+  }
+
+  .qr-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-banner {
+    top: max(54px, calc(env(safe-area-inset-top) + 46px));
+  }
+
+  .play-hint {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+}
